@@ -1,18 +1,16 @@
 {
   "name": "capucalc-tools",
-  "owner": {
-    "name": "CapUCalc"
-  },
+  "owner": { "name": "CapUCalc" },
   "metadata": {
     "description": "Official CapUCalc plugin marketplace — skills for finance and accounting pros who use CapUCalc.",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
-      "name": "captable-import",
-      "source": "./plugins/captable-import",
-      "description": "Reads a client's source cap table (xlsx or pdf) and populates the matching equity classes in the CapUCalc Capital Table Editor.",
-      "version": "0.3.0"
+      "name": "capucalc",
+      "source": "./plugins/capucalc",
+      "description": "Get into CapUCalc (sign in, register, accept invitations) and load cap tables into the Capital Table Editor.",
+      "version": "0.4.0"
     }
   ]
 }
