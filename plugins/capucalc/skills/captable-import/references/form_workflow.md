@@ -122,8 +122,8 @@ Row labels used below (exact text):
 
 ```javascript
 const col = () => __cols()[0];
-__setV(__field(col, 'Name of class', 'INPUT'), 'Common (CS) Stock'); await __sleep(300);
-__setV(__field(col, 'Shares Outstanding (millions)', 'INPUT'), '12.823779'); await __sleep(300);
+__setV(__field(col, 'Name of class', 'INPUT'), 'Common Stock'); await __sleep(300);
+__setV(__field(col, 'Shares Outstanding (millions)', 'INPUT'), '10.000000'); await __sleep(300);
 col().map(i => i.value);
 ```
 
@@ -167,7 +167,7 @@ window.__fillLast = async ({ name, shares, face, aggregate, dest, price }) => {
 Example loop for option classes (add a column, fill it, check it):
 
 ```javascript
-const data = [['Options @ 0.670', '0.031887', '0.67'], ['Options @ 1.820', '0.266935', '1.82']];
+const data = [['Options @ 1.00', '0.250000', '1.00'], ['Options @ 2.50', '0.500000', '2.50']];
 const out = [];
 for (const [n, s, p] of data) {
   document.querySelectorAll('[aria-label*="Close toast"]').forEach(b => b.click());
@@ -175,7 +175,7 @@ for (const [n, s, p] of data) {
   const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Options');
   if (!b) { out.push(n + ': menu not found'); break; }
   b.click(); await __sleep(1200);
-  out.push(n + ' -> ' + (await __fillLast({ name: n, shares: s, dest: 'Common (CS) Stock', price: p })).join(' | '));
+  out.push(n + ' -> ' + (await __fillLast({ name: n, shares: s, dest: 'Common Stock', price: p })).join(' | '));
 }
 out;
 ```
@@ -204,11 +204,11 @@ Check each returned line: name, shares, destination and price must all be there.
 **Options** (option pools, option tranches by strike, RSUs, profits interests)
 - Name and Shares Outstanding (millions).
 - Destination class: the Common class the awards exercise or convert into.
-- Conversion or Exercise Price Per Share: the strike price from the source (for example "Options @ 1.820" → `1.82`). Leave blank only if the source has none, and tell the person.
+- Conversion or Exercise Price Per Share: the strike price from the source (for example "Options @ 2.50" → `2.50`). Leave blank only if the source has none, and tell the person.
 - **RSUs:** an Options column with exercise price **0**, which displays as `$0.00`. If the source shows a 0 price for them, or the person said how to treat them, enter them that way. Otherwise confirm first. Ask the same for other zero-strike awards such as SARs.
 - **Profits interests:** the per-unit threshold computed on a pre-dilution basis (see SKILL.md) goes in the exercise price.
 
-Enter prices as plain numbers (`0.67`, `21.40`); the form reformats them as `$0.67`, `$21.40`.
+Enter prices as plain numbers (`1.00`, `2.50`); the form reformats them as `$1.00`, `$2.50`.
 
 ## Class colors
 
@@ -237,11 +237,11 @@ Only change colors the person asked for. Close and reopen the editor to confirm 
 const d = [...document.querySelectorAll('input[type=date]')]
   .filter(i => i.getBoundingClientRect().width > 0)
   .sort((a, b) => a.getBoundingClientRect().y - b.getBoundingClientRect().y)[0];
-__setV(d, '2026-09-30'); await __sleep(1500);
+__setV(d, '2025-12-31'); await __sleep(1500);
 d.value;
 ```
 
-It autosaves; the Cap Tables card on the company page then shows "As of Sep 30, 2026". Change the As Of date before entering any issuance dates later than the old one.
+It autosaves; the Cap Tables card on the company page then shows "As of Dec 31, 2025". Change the As Of date before entering any issuance dates later than the old one.
 
 ## Set issuance dates
 
