@@ -3,14 +3,14 @@
   "owner": { "name": "CapUCalc" },
   "metadata": {
     "description": "Official CapUCalc plugin marketplace — skills for finance and accounting pros who use CapUCalc.",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "capucalc",
       "source": "./plugins/capucalc",
       "description": "Get into CapUCalc (sign in, register, accept invitations) and load cap tables into the Capital Table Editor.",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   ]
 }
