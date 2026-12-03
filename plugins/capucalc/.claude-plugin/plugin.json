@@ -1,6 +1,6 @@
 {
   "name": "capucalc",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Skills for working in CapUCalc (app.capucalc.com): get signed in, registered or joined through an invitation, and load a client's cap table into the Capital Table Editor.",
   "author": { "name": "CapUCalc" },
   "homepage": "https://capucalc.com/tools/",
